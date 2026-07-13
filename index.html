@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>iPhone 17 Pro Max Simulator</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#0a0a0f 0%,#111118 50%,#0d0d15 100%);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:60px;
+  padding:30px;
+  color:white;
+}
+
+/* LEFT INFO PANEL */
+.info-panel{
+  width:320px;
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.info-title{
+  font-size:28px;
+  font-weight:700;
+  background:linear-gradient(135deg,#fff 0%,#a0a0b0 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  line-height:1.2;
+}
+.info-subtitle{
+  font-size:13px;
+  color:#6b6b80;
+  line-height:1.6;
+  margin-top:4px;
+}
+.spec-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;
+  padding:16px;
+}
+.spec-card h3{
+  font-size:11px;
+  color:#6b6b80;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  margin-bottom:12px;
+}
+.spec-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  font-size:12px;
+}
+.spec-row:last-child{border-bottom:none;}
+.spec-key{color:#6b6b80;}
+.spec-val{color:#e0e0e8;font-weight:500;}
+.feature-list{display:flex;flex-direction:column;gap:8px;}
+.feature-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  color:#9090a8;
+}
+.feature-dot{
+  width:6px;height:6px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  flex-shrink:0;
+}
+.color-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{
+  width:28px;height:28px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,0.15);
+  cursor:pointer;
+  transition:transform 0.2s;
+}
+.chip:hover{transform:scale(1.15);}
+
+/* IPHONE OUTER */
+.phone-wrap{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.side-btn{
+  position:absolute;
+  width:4px;
+  border-radius:4px;
+  background:linear-gradient(180deg,#3a3a3a,#2a2a2a);
+  cursor:pointer;
+  z-index:10;
+  transition:background 0.15s;
+}
+.side-btn:hover{background:#555;}
+.btn-vol-up{left:-14px;top:120px;height:44px;}
+.btn-vol-down{left:-14px;top:176px;height:44px;}
+.btn-silent{left:-14px;top:84px;height:28px;border-radius:4px;}
+.btn-power{right:-14px;top:130px;height:64px;}
+
+.iphone{
+  width:340px;
+  height:720px;
+  background:linear-gradient(160deg,#1c1c1e 0%,#161618 100%);
+  border-radius:54px;
+  border:10px solid #2a2a2e;
+  position:relative;
+  overflow:hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 40px 80px rgba(0,0,0,0.8),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.iphone::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:44px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.06) 0%,transparent 50%);
+  pointer-events:none;
+  z-index:100;
+}
+
+/* SCREEN */
+.screen{
+  width:100%;height:100%;
+  border-radius:44px;
+  overflow:hidden;
+  position:relative;
+  background:#000;
+}
+
+/* WALLPAPER */
+.wallpaper{
+  position:absolute;
+  inset:0;
+  background-image:url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800');
+  background-size:cover;
+  background-position:center;
+  z-index:0;
+  transition:filter 0.3s;
+}
+
+/* STATUS BAR */
+.statusbar{
+  position:absolute;
+  top:0;left:0;right:0;
+  height:48px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  padding:0 24px 8px;
+  z-index:50;
+  color:white;
+  font-size:12px;
+  font-weight:600;
+}
+.status-time{font-size:15px;font-weight:700;}
+.status-icons{display:flex;align-items:center;gap:6px;font-size:11px;}
+.battery-icon{
+  width:22px;height:11px;
+  border:1.5px solid rgba(255,255,255,0.8);
+  border-radius:3px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:1px;
+}
+.battery-icon::after{
+  content:'';
+  position:absolute;
+  right:-4px;top:50%;transform:translateY(-50%);
+  width:2px;height:5px;
+  background:rgba(255,255,255,0.6);
+  border-radius:0 1px 1px 0;
+}
+.battery-fill{
+  height:100%;
+  background:#4ade80;
+  border-radius:2px;
+  width:85%;
+}
+
+/* DYNAMIC ISLAND */
+.dynamic-island{
+  position:absolute;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#000;
+  border-radius:20px;
+  z-index:60;
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:120px;height:34px;
+}
+.dynamic-island.expanded{
+  width:220px;height:48px;
+  border-radius:26px;
+}
+.island-inner{
+  display:flex;align-items:center;gap:8px;
+  padding:0 12px;
+  color:white;font-size:11px;font-weight:500;
+  white-space:nowrap;overflow:hidden;
+}
+
+/* LOCK SCREEN */
+.lockscreen{
+  position:absolute;
+  inset:0;z-index:40;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;
+  padding:60px 20px 40px;
+}
+.lock-time{
+  text-align:center;
+  text-shadow:0 2px 20px rgba(0,0,0,0.5);
+}
+.lock-time .hour{font-size:80px;font-weight:200;line-height:1;color:white;}
+.lock-time .date{font-size:16px;color:rgba(255,255,255,0.85);margin-top:4px;font-weight:400;}
+.lock-notifs{width:100%;display:flex;flex-direction:column;gap:8px;}
+.lock-notif{
+  background:rgba(30,30,35,0.7);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;
+  padding:12px 14px;
+  display:flex;align-items:center;gap:10px;
+}
+.notif-icon{
+  width:32px;height:32px;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+}
+.notif-body{flex:1;}
+.notif-app{font-size:10px;color:rgba(255,255,255,0.5);margin-bottom:2px;}
+.notif-text{font-size:12px;color:white;font-weight:500;}
+.swipe-hint{
+  font-size:13px;
+  color:rgba(255,255,255,0.6);
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.swipe-line{
+  width:134px;height:5px;
+  background:rgba(255,255,255,0.35);
+  border-radius:3px;
+}
+
+/* HOME SCREEN */
+.homescreen{
+  position:absolute;
+  inset:0;z-index:30;
+  display:flex;flex-direction:column;
+}
+.home-grid{
+  flex:1;
+  padding:60px 16px 0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px 12px;
+  align-content:start;
+}
+.app-icon{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.app-icon:active .icon-wrap{transform:scale(0.88);}
+.icon-wrap{
+  width:60px;height:60px;
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  transition:transform 0.15s;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,0.4);
+}
+.icon-label{font-size:10px;color:white;text-shadow:0 1px 3px rgba(0,0,0,0.8);font-weight:500;text-align:center;}
+
+/* DOCK */
+.dock{
+  margin:0 20px 20px;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:28px;
+  padding:14px 12px;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  z-index:35;
+}
+
+/* APP SCREENS */
+.app-screen{
+  position:absolute;
+  inset:0;z-index:45;
+  display:flex;flex-direction:column;
+  animation:slideUp 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+@keyframes slideUp{
+  from{transform:translateY(100%);opacity:0.5;}
+  to{transform:translateY(0);opacity:1;}
+}
+.app-header{
+  display:flex;align-items:center;
+  padding:52px 16px 12px;
+  background:rgba(28,28,30,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  gap:10px;
+  flex-shrink:0;
+}
+.app-header h2{font-size:16px;font-weight:600;color:white;flex:1;}
+.back-btn{
+  background:none;border:none;
+  color:#0a84ff;font-size:15px;font-weight:500;
+  cursor:pointer;display:flex;align-items:center;gap:4px;
+  padding:4px 0;
+}
+.back-btn svg{width:18px;height:18px;}
+
+/* CAMERA */
+.camera-view{position:relative;flex:1;background:#000;overflow:hidden;}
+.camera-video{width:100%;height:100%;object-fit:cover;}
+.camera-canvas{display:none;}
+.camera-overlay{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:20px;
+}
+.camera-controls{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0;
+}
+.shutter-btn{
+  width:72px;height:72px;
+  border-radius:50%;
+  border:4px solid white;
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(10px);
+  cursor:pointer;
+  transition:transform 0.1s,background 0.1s;
+  display:flex;align-items:center;justify-content:center;
+}
+.shutter-btn:active{transform:scale(0.92);background:rgba(255,255,255,0.4);}
+.shutter-inner{
+  width:56px;height:56px;
+  border-radius:50%;
+  background:white;
+}
+.cam-side-btn{
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(0,0,0,0.35);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.2);
+  cursor:pointer;color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;transition:background 0.15s;
+}
+.cam-side-btn:active{background:rgba(255,255,255,0.2);}
+.cam-last-photo{
+  width:48px;height:48px;border-radius:10px;
+  overflow:hidden;border:2px solid white;
+  cursor:pointer;
+}
+.cam-last-photo img{width:100%;height:100%;object-fit:cover;}
+.cam-virtual-badge{
+  position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:20px;padding:5px 12px;
+  font-size:10px;color:#f59e0b;font-weight:500;
+}
+.flash-overlay{
+  position:absolute;inset:0;
+  background:white;z-index:99;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.05s;
+}
+.flash-overlay.active{opacity:1;}
+
+/* GALLERY */
+.gallery-content{flex:1;overflow-y:auto;padding:8px;}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+.gallery-thumb{
+  aspect-ratio:1;
+  overflow:hidden;
+  cursor:pointer;
+  position:relative;
+}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.2s;}
+.gallery-thumb:active img{transform:scale(0.95);}
+.del-btn{
+  position:absolute;top:4px;right:4px;
+  width:22px;height:22px;
+  border-radius:50%;background:rgba(0,0,0,0.6);
+  border:none;cursor:pointer;color:white;
+  font-size:12px;display:flex;align-items:center;justify-content:center;
+  z-index:5;
+}
+.gallery-empty{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;color:rgba(255,255,255,0.4);font-size:13px;
+  padding:40px;text-align:center;
+}
+.photo-viewer{
+  position:absolute;inset:0;z-index:60;
+  background:#000;display:flex;flex-direction:column;
+  animation:fadeIn 0.2s;
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.photo-viewer img{flex:1;object-fit:contain;width:100%;}
+.viewer-bar{
+  background:rgba(0,0,0,0.8);
+  padding:12px 16px 28px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+
+/* PHONE / DIALER */
+.phone-content{flex:1;display:flex;flex-direction:column;background:#000;}
+.dialer-tabs{
+  display:flex;
+  background:rgba(28,28,30,0.95);
+  padding:0 16px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.dial-tab{
+  flex:1;padding:10px 0;text-align:center;
+  font-size:12px;color:rgba(255,255,255,0.5);
+  cursor:pointer;border-bottom:2px solid transparent;
+  transition:all 0.2s;font-weight:500;
+}
+.dial-tab.active{color:#0a84ff;border-bottom-color:#0a84ff;}
+.dialer-main{flex:1;overflow-y:auto;padding:16px;}
+.phone-display{
+  text-align:center;padding:20px 16px 10px;
+  font-size:32px;font-weight:300;color:white;
+  letter-spacing:2px;min-height:64px;
+}
+.phone-display.small{font-size:18px;}
+.keypad{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;max-width:280px;margin:0 auto;padding:8px 0;
+}
+.key-btn{
+  aspect-ratio:1;border-radius:50%;
+  background:rgba(50,50,55,0.9);
+  border:1px solid rgba(255,255,255,0.06);
+  color:white;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:all 0.12s;
+  box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+.key-btn:active{background:rgba(80,80,90,0.9);transform:scale(0.94);}
+.key-num{font-size:24px;font-weight:400;line-height:1;}
+.key-sub{font-size:8px;color:rgba(255,255,255,0.4);letter-spacing:0.1em;margin-top:1px;font-weight:500;}
+.dial-actions{
+  display:flex;align-items:center;justify-content:space-around;
+  padding:8px 16px 20px;
+}
+.call-btn{
+  width:64px;height:64px;border-radius:50%;
+  background:#30d158;border:none;
+  cursor:pointer;font-size:26px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(48,209,88,0.4);
+  transition:transform 0.1s;
+}
+.call-btn:active{transform:scale(0.92);}
+.call-btn.end{background:#ff453a;box-shadow:0 4px 20px rgba(255,69,58,0.4);}
+.delete-btn{
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(40,40,45,0.8);border:none;
+  cursor:pointer;color:white;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+}
+.recents-list{display:flex;flex-direction:column;gap:1px;}
+.recent-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;
+  background:rgba(28,28,30,0.6);
+  border-radius:12px;margin-bottom:4px;
+  cursor:pointer;
+}
+.recent-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:600;flex-shrink:0;
+}
+.recent-info{flex:1;}
+.recent-name{font-size:14px;font-weight:500;color:white;}
+.recent-num{font-size:11px;color:rgba(255,255,255,0.5);margin-top:1px;}
+.recent-type{font-size:11px;}
+.recent-type.in{color:#30d158;}
+.recent-type.out{color:#0a84ff;}
+.calling-screen{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;
+  background:linear-gradient(160deg,#1a1a2e,#16213e,#0f3460);
+  padding:60px 20px 40px;
+}
+.calling-avatar{
+  width:100px;height:100px;border-radius:50%;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;font-weight:600;
+  box-shadow:0 0 40px rgba(99,102,241,0.4);
+}
+.calling-name{font-size:26px;font-weight:600;color:white;margin-top:16px;text-align:center;}
+.calling-status{font-size:14px;color:rgba(255,255,255,0.6);margin-top:6px;}
+.call-end-row{display:flex;align-items:center;justify-content:center;}
+
+/* MESSAGES */
+.messages-content{flex:1;display:flex;flex-direction:column;background:rgba(0,0,0,0.95);}
+.thread-list{flex:1;overflow-y:auto;}
+.thread-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  cursor:pointer;transition:background 0.15s;
+}
+.thread-item:active{background:rgba(255,255,255,0.05);}
+.thread-avatar{
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:600;flex-shrink:0;
+  background:linear-gradient(135deg,#3b82f6,#6366f1);
+  color:white;
+}
+.thread-info{flex:1;min-width:0;}
+.thread-name{font-size:14px;font-weight:600;color:white;display:flex;justify-content:space-between;}
+.thread-time{font-size:11px;color:rgba(255,255,255,0.4);font-weight:400;}
+.thread-preview{font-size:12px;color:rgba(255,255,255,0.5);truncate;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
+.chat-messages{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px;}
+.msg-row{display:flex;flex-direction:column;}
+.msg-row.user{align-items:flex-end;}
+.msg-row.other{align-items:flex-start;}
+.msg-bubble{
+  max-width:75%;padding:10px 14px;
+  border-radius:20px;font-size:13px;line-height:1.5;
+  word-break:break-word;
+}
+.msg-bubble.user{background:#0a84ff;color:white;border-bottom-right-radius:6px;}
+.msg-bubble.other{background:rgba(50,50,55,0.9);color:white;border-bottom-left-radius:6px;}
+.msg-time{font-size:9px;color:rgba(255,255,255,0.35);margin-top:3px;padding:0 4px;}
+.chat-input-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 12px 28px;
+  background:rgba(28,28,30,0.95);
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.chat-input{
+  flex:1;background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:22px;padding:9px 14px;
+  color:white;font-size:14px;outline:none;
+  font-family:inherit;
+}
+.chat-input::placeholder{color:rgba(255,255,255,0.3);}
+.send-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:#0a84ff;border:none;cursor:pointer;
+  color:white;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 0.1s;flex-shrink:0;
+}
+.send-btn:active{transform:scale(0.9);}
+
+/* SCROLL */
+::-webkit-scrollbar{width:0;}
+
+/* POWERED OFF */
+.powered-off{
+  position:absolute;inset:0;
+  background:#000;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* VOLUME UI */
+.volume-ui{
+  position:absolute;top:80px;left:16px;
+  background:rgba(30,30,35,0.85);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;padding:14px 12px;
+  z-index:80;width:44px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  transition:opacity 0.3s;
+}
+.vol-bar-wrap{
+  height:80px;width:4px;
+  background:rgba(255,255,255,0.15);
+  border-radius:2px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.vol-bar-fill{
+  width:100%;border-radius:2px;
+  background:white;
+  transition:height 0.2s;
+}
+</style>
+</head>
+<body>
+
+<!-- LEFT INFO PANEL -->
+<div class="info-panel">
+  <div>
+    <div class="info-title">iPhone 17<br/>Pro Max</div>
+    <div class="info-subtitle">Interaktiv simulyator. Haqiqiy telefon kabi ishlaydi — kamera, galereya, qo'ng'iroq va xabarlar.</div>
+  </div>
+
+  <div class="spec-card">
+    <h3>Texnik xususiyatlar</h3>
+    <div class="spec-row"><span class="spec-key">Chip</span><span class="spec-val">A19 Pro Bionic</span></div>
+    <div class="spec-row"><span class="spec-key">Ekran</span><span class="spec-val">6.9" Super Retina XDR</span></div>
+    <div class="spec-row"><span class="spec-key">Kamera</span><span class="spec-val">48MP + 12MP + 12MP</span></div>
+    <div class="spec-row"><span class="spec-key">Batareya</span><span class="spec-val">4685 mAh</span></div>
+    <div class="spec-row"><span class="spec-key">RAM</span><span class="spec-val">12 GB</span></div>
+    <div class="spec-row"><span class="spec-key">Xotira</span><span class="spec-val">256 GB</span></div>
+    <div class="spec-row"><span class="spec-key">iOS</span><span class="spec-val">19.0</span></div>
+  </div>
+
+  <div class="spec-card">
+    <h3>Funksiyalar</h3>
+    <div class="feature-list">
+      <div class="feature-item"><div class="feature-dot"></div>Noutbuk kamerasi orqali rasmga olish</div>
+      <div class="feature-item"><div class="feature-dot"></div>Galereyaga saqlash va o'chirish</div>
+      <div class="feature-item"><div class="feature-dot"></div>Qo'ng'iroq simulyatori + raqamlar</div>
+      <div class="feature-item"><div class="feature-dot"></div>SMS yozish va yuborish</div>
+      <div class="feature-item"><div class="feature-dot"></div>Klaviaturadan raqam/xabar yozish</div>
+      <div class="feature-item"><div class="feature-dot"></div>Dynamic Island animatsiyasi</div>
+    </div>
+  </div>
+
+  <div class="spec-card">
+    <h3>Ranglar</h3>
+    <div class="color-chips">
+      <div class="chip" style="background:linear-gradient(135deg,#e8d5c4,#c4a882)" title="Desert Titanium"></div>
+      <div class="chip" style="background:linear-gradient(135deg,#2d2d2d,#1a1a1a)" title="Black Titanium"></div>
+      <div class="chip" style="background:linear-gradient(135deg,#c8c8d0,#a8a8b8)" title="White Titanium"></div>
+      <div class="chip" style="background:linear-gradient(135deg,#4a6741,#2d4a2a)" title="Deep Green"></div>
+    </div>
+  </div>
+
+  <div class="spec-card">
+    <h3>Klaviatura yorliqlari</h3>
+    <div class="feature-list">
+      <div class="feature-item"><div class="feature-dot"></div>Telefon: raqamlarni klaviaturadan yozing</div>
+      <div class="feature-item"><div class="feature-dot"></div>SMS: xabarni klaviaturadan yozing</div>
+      <div class="feature-item"><div class="feature-dot"></div>Kamera: Space/Enter — rasmga ol</div>
+    </div>
+  </div>
+</div>
+
+<!-- IPHONE -->
+<div class="phone-wrap">
+  <!-- Side buttons -->
+  <div class="side-btn btn-silent" onclick="toggleSilent()" title="Ovoz rejimi"></div>
+  <div class="side-btn btn-vol-up" onclick="changeVol(10)" title="Ovoz +"></div>
+  <div class="side-btn btn-vol-down" onclick="changeVol(-10)" title="Ovoz -"></div>
+  <div class="side-btn btn-power" onclick="togglePower()" title="Quvvat"></div>
+
+  <div class="iphone">
+    <div class="screen" id="screen">
+
+      <!-- POWERED OFF -->
+      <div class="powered-off" id="poweredOff" style="display:none;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5">
+          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>
+        </svg>
+      </div>
+
+      <!-- WALLPAPER -->
+      <div class="wallpaper" id="wallpaper"></div>
+
+      <!-- STATUS BAR -->
+      <div class="statusbar">
+        <span class="status-time" id="statusTime">12:00</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <svg width="16" height="12" viewBox="0 0 24 18" fill="white"><path d="M1 6C5.4 2.3 10 0 12 0s6.6 2.3 11 6l-3 3C17.5 6.5 14.9 5 12 5S6.5 6.5 4 9L1 6zm5 5c1.6-1.5 3.7-2.5 6-2.5s4.4 1 6 2.5l-3 3c-.8-.8-2-.5-3-.5s-2.2-.3-3 .5l-3-3zm5 4a2 2 0 1 1 2 2 2 2 0 0 1-2-2z"/></svg>
+          <span style="font-size:11px;font-weight:600;">5G</span>
+          <div class="battery-icon"><div class="battery-fill" id="batFill"></div></div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC ISLAND -->
+      <div class="dynamic-island" id="dynamicIsland">
+        <div class="island-inner" id="islandInner"></div>
+      </div>
+
+      <!-- VOLUME UI -->
+      <div class="volume-ui" id="volumeUI" style="opacity:0;pointer-events:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" stroke="white" stroke-width="2" fill="none"/></svg>
+        <div class="vol-bar-wrap"><div class="vol-bar-fill" id="volBarFill" style="height:70%;"></div></div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/></svg>
+      </div>
+
+      <!-- LOCK SCREEN -->
+      <div class="lockscreen" id="lockScreen" onclick="unlock()">
+        <div class="lock-time">
+          <div class="hour" id="lockHour">12:00</div>
+          <div class="date" id="lockDate">Chorshanba, 10-iyun</div>
+        </div>
+        <div class="lock-notifs">
+          <div class="lock-notif">
+            <div class="notif-icon" style="background:#30d158;">📱</div>
+            <div class="notif-body">
+              <div class="notif-app">TELEFON</div>
+              <div class="notif-text">Umid — Missed call</div>
+            </div>
+          </div>
+          <div class="lock-notif">
+            <div class="notif-icon" style="background:#0a84ff;">💬</div>
+            <div class="notif-body">
+              <div class="notif-app">XABARLAR</div>
+              <div class="notif-text">Dada: Uyga keling ✅</div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-hint">
+          <div class="swipe-line"></div>
+          <span>Ochish uchun bosing</span>
+        </div>
+      </div>
+
+      <!-- HOME SCREEN -->
+      <div class="homescreen" id="homeScreen" style="display:none;">
+        <div class="home-grid">
+          <div class="app-icon" onclick="openApp('camera')">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#1c1c1e,#2c2c2e);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <span class="icon-label">Kamera</span>
+          </div>
+          <div class="app-icon" onclick="openApp('gallery')">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#1a6b3c,#0d4a27);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <span class="icon-label">Galereya</span>
+          </div>
+          <div class="app-icon" onclick="openApp('phone')">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#1a8c3c,#0d5c27);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+            </div>
+            <span class="icon-label">Telefon</span>
+          </div>
+          <div class="app-icon" onclick="openApp('messages')">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#0a84ff,#0060cc);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span class="icon-label">Xabarlar</span>
+          </div>
+          <div class="app-icon" onclick="openApp('music')">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#fc3c44,#b91c1c);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <span class="icon-label">Musiqa</span>
+          </div>
+          <div class="app-icon">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#ff9500,#cc7000);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <span class="icon-label">Safari</span>
+          </div>
+          <div class="app-icon">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#636366,#48484a);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            </div>
+            <span class="icon-label">Sozlamalar</span>
+          </div>
+          <div class="app-icon">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#5856d6,#3634a3);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <span class="icon-label">Uy</span>
+          </div>
+        </div>
+
+        <!-- DOCK -->
+        <div class="dock">
+          <div class="app-icon" onclick="openApp('phone')">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#1a8c3c,#0d5c27);width:54px;height:54px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+            </div>
+          </div>
+          <div class="app-icon" onclick="openApp('messages')">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#0a84ff,#0060cc);width:54px;height:54px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+          </div>
+          <div class="app-icon" onclick="openApp('camera')">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#1c1c1e,#2c2c2e);width:54px;height:54px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+          </div>
+          <div class="app-icon" onclick="openApp('gallery')">
+            <div class="icon-wrap" style="background:linear-gradient(135deg,#1a6b3c,#0d4a27);width:54px;height:54px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== APP SCREENS ===== -->
+
+      <!-- CAMERA -->
+      <div class="app-screen" id="app-camera" style="display:none;background:#000;">
+        <div class="camera-view">
+          <video class="camera-video" id="camVideo" autoplay playsinline muted></video>
+          <canvas class="camera-canvas" id="camCanvas"></canvas>
+          <div id="camVirtualBadge" class="cam-virtual-badge" style="display:none;">📷 Virtual rejim</div>
+          <div class="flash-overlay" id="flashOverlay"></div>
+          <div class="camera-overlay">
+            <div style="display:flex;justify-content:space-between;padding:0 8px 8px;">
+              <button class="cam-side-btn" onclick="closeApp()" style="font-size:22px;">✕</button>
+              <button class="cam-side-btn" id="camGridBtn" onclick="toggleGrid()" title="Grid">⊞</button>
+            </div>
+            <div class="camera-controls">
+              <div id="lastThumbWrap" class="cam-last-photo" onclick="openApp('gallery')" style="background:#111;display:flex;align-items:center;justify-content:center;">
+                <img id="lastThumb" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;"/>
+                <span id="lastThumbEmpty" style="font-size:20px;">🖼️</span>
+              </div>
+              <button class="shutter-btn" onclick="capturePhoto()" id="shutterBtn">
+                <div class="shutter-inner"></div>
+              </button>
+              <button class="cam-side-btn" onclick="flipCamera()" title="Kamerani aylantr">🔄</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GALLERY -->
+      <div class="app-screen" id="app-gallery" style="display:none;background:#000;">
+        <div class="app-header">
+          <button class="back-btn" onclick="closeApp()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            Orqaga
+          </button>
+          <h2>Galereya</h2>
+          <span id="photoCount" style="font-size:12px;color:rgba(255,255,255,0.4);"></span>
+        </div>
+        <div class="gallery-content" id="galleryContent"></div>
+        <!-- Photo viewer -->
+        <div class="photo-viewer" id="photoViewer" style="display:none;">
+          <div style="padding:52px 16px 12px;display:flex;justify-content:space-between;align-items:center;background:#000;">
+            <button onclick="closeViewer()" style="background:none;border:none;color:#0a84ff;font-size:15px;cursor:pointer;">✕ Yopish</button>
+            <span id="viewerIdx" style="font-size:12px;color:rgba(255,255,255,0.5);"></span>
+            <button id="viewerDelBtn" onclick="deleteCurrentPhoto()" style="background:none;border:none;color:#ff453a;font-size:13px;cursor:pointer;">🗑 O'chirish</button>
+          </div>
+          <img id="viewerImg" src="" alt="" style="flex:1;object-fit:contain;width:100%;"/>
+          <div style="height:30px;background:#000;"></div>
+        </div>
+      </div>
+
+      <!-- PHONE -->
+      <div class="app-screen" id="app-phone" style="display:none;background:#000;">
+        <div id="dialerUI">
+          <div class="app-header">
+            <button class="back-btn" onclick="closeApp()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+              Orqaga
+            </button>
+            <h2>Telefon</h2>
+          </div>
+          <div class="dialer-tabs">
+            <div class="dial-tab active" id="tabRecent" onclick="switchDialTab('recent')">So'nggi</div>
+            <div class="dial-tab" id="tabDial" onclick="switchDialTab('dial')">Terim</div>
+          </div>
+          <div id="recentPanel" class="dialer-main">
+            <div class="recents-list" id="recentsList"></div>
+          </div>
+          <div id="dialPanel" style="display:none;flex-direction:column;flex:1;">
+            <div class="phone-display" id="phoneDisplay">&#8203;</div>
+            <div class="keypad">
+              <button class="key-btn" onclick="pressKey('1')"><span class="key-num">1</span><span class="key-sub"></span></button>
+              <button class="key-btn" onclick="pressKey('2')"><span class="key-num">2</span><span class="key-sub">ABC</span></button>
+              <button class="key-btn" onclick="pressKey('3')"><span class="key-num">3</span><span class="key-sub">DEF</span></button>
+              <button class="key-btn" onclick="pressKey('4')"><span class="key-num">4</span><span class="key-sub">GHI</span></button>
+              <button class="key-btn" onclick="pressKey('5')"><span class="key-num">5</span><span class="key-sub">JKL</span></button>
+              <button class="key-btn" onclick="pressKey('6')"><span class="key-num">6</span><span class="key-sub">MNO</span></button>
+              <button class="key-btn" onclick="pressKey('7')"><span class="key-num">7</span><span class="key-sub">PQRS</span></button>
+              <button class="key-btn" onclick="pressKey('8')"><span class="key-num">8</span><span class="key-sub">TUV</span></button>
+              <button class="key-btn" onclick="pressKey('9')"><span class="key-num">9</span><span class="key-sub">WXYZ</span></button>
+              <button class="key-btn" onclick="pressKey('*')"><span class="key-num">*</span></button>
+              <button class="key-btn" onclick="pressKey('0')"><span class="key-num">0</span><span class="key-sub">+</span></button>
+              <button class="key-btn" onclick="pressKey('#')"><span class="key-num">#</span></button>
+            </div>
+            <div class="dial-actions">
+              <div style="width:48px;"></div>
+              <button class="call-btn" onclick="startCall()" id="callStartBtn">📞</button>
+              <button class="delete-btn" onclick="deleteKey()">⌫</button>
+            </div>
+          </div>
+        </div>
+        <!-- Calling screen -->
+        <div class="calling-screen" id="callingScreen" style="display:none;">
+          <div style="text-align:center;">
+            <div class="calling-avatar" id="callingAvatar">👤</div>
+            <div class="calling-name" id="callingName">+998 90 123-4567</div>
+            <div class="calling-status" id="callingStatus">Ulanmoqda...</div>
+          </div>
+          <div class="call-end-row">
+            <button class="call-btn end" onclick="endCall()">📵</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MESSAGES -->
+      <div class="app-screen" id="app-messages" style="display:none;background:#000;">
+        <div class="app-header" id="msgHeader">
+          <button class="back-btn" onclick="msgBack()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            <span id="msgBackLabel">Orqaga</span>
+          </button>
+          <h2 id="msgTitle">Xabarlar</h2>
+        </div>
+        <div class="messages-content">
+          <!-- Thread list -->
+          <div class="thread-list" id="threadList"></div>
+          <!-- Chat view -->
+          <div id="chatView" style="display:none;flex-direction:column;flex:1;height:calc(100% - 60px);">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-bar">
+              <input class="chat-input" id="chatInput" placeholder="Xabarni yozing..." onkeydown="msgKeydown(event)"/>
+              <button class="send-btn" onclick="sendMessage()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MUSIC -->
+      <div class="app-screen" id="app-music" style="display:none;">
+        <div style="flex:1;background:linear-gradient(160deg,#1a0533,#0d1a3a,#0a2a1a);display:flex;flex-direction:column;padding:50px 24px 30px;">
+          <button class="back-btn" onclick="closeApp()" style="margin-bottom:30px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            Orqaga
+          </button>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;">
+            <div style="width:180px;height:180px;border-radius:20px;background:linear-gradient(135deg,#6366f1,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;font-size:70px;box-shadow:0 20px 60px rgba(99,102,241,0.4);" id="musicCover">🎵</div>
+            <div style="text-align:center;">
+              <div style="font-size:20px;font-weight:700;color:white;" id="musicTitle">Karvon</div>
+              <div style="font-size:14px;color:rgba(255,255,255,0.5);margin-top:4px;" id="musicArtist">Sherali Jo'rayev</div>
+            </div>
+            <div style="width:100%;">
+              <div style="height:4px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden;">
+                <div id="musicProgress" style="height:100%;background:white;border-radius:2px;width:35%;transition:width 1s linear;"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:rgba(255,255,255,0.4);">
+                <span>1:45</span><span>5:40</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:28px;">
+              <button onclick="prevTrack()" style="background:none;border:none;color:rgba(255,255,255,0.7);font-size:28px;cursor:pointer;">⏮</button>
+              <button id="playPauseBtn" onclick="togglePlay()" style="width:64px;height:64px;border-radius:50%;background:white;border:none;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;">▶</button>
+              <button onclick="nextTrack()" style="background:none;border:none;color:rgba(255,255,255,0.7);font-size:28px;cursor:pointer;">⏭</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /screen -->
+  </div><!-- /iphone -->
+</div><!-- /phone-wrap -->
+
+<script>
+// ===== STATE =====
+let isPowered=true, isLocked=true, currentApp=null;
+let gallery=[], currentViewerIdx=0;
+let phoneNum='', isCalling=false, callTimer=null, callSeconds=0;
+let recentCalls=[
+  {name:'DADA',number:'+998 90 123-4567',type:'in',time:'Kecha'},
+  {name:"Umid (Do'st)",number:'+998 97 765-4321',type:'out',time:'Dushanba'},
+  {name:'Malika',number:'+998 91 234-5678',type:'in',time:'Yakshanba'},
+];
+let threads={
+  dada:{name:'DADA',avatar:'👨',messages:[
+    {text:"O'g'lim, uyda ovqat tayyor",time:'14:30',user:false},
+    {text:'Yaxshi dada, 30 daqiqada boraman',time:'14:32',user:true},
+    {text:'Kutaman ✅',time:'14:33',user:false},
+  ]},
+  umid:{name:"Umid (Do'st)",avatar:'👦',messages:[
+    {text:'Bro, kecha qayerda edingiz?',time:'11:00',user:false},
+    {text:'Ishda edim, nima bo\'ldi?',time:'11:05',user:true},
+    {text:'Kino bormoqchi edik 😅',time:'11:06',user:false},
+  ]},
+  malika:{name:'Malika',avatar:'👩',messages:[
+    {text:'Assalomu alaykum! Vazifa qanday?',time:'09:00',user:false},
+    {text:"Va alaykum! Tayyor qildim 👍",time:'09:10',user:true},
+  ]},
+};
+let activeThread=null;
+let cameraStream=null, isFrontCam=true, volume=70;
+let isPlaying=false, musicProgress=35;
+let musicInterval=null, volTimeout=null;
+const tracks=[
+  {title:'Karvon',artist:"Sherali Jo'rayev",cover:'🎵'},
+  {title:"Yomg'ir",artist:'Rayhon',cover:'🌧️'},
+  {title:'Blinding Lights',artist:'The Weeknd',cover:'✨'},
+  {title:'Uzbekistan',artist:'Yulduz Usmonova',cover:'🇺🇿'},
+];
+let trackIdx=0;
+
+// ===== TIME =====
+function updateTime(){
+  const now=new Date();
+  const h=String(now.getHours()).padStart(2,'0');
+  const m=String(now.getMinutes()).padStart(2,'0');
+  const t=h+':'+m;
+  document.getElementById('statusTime').textContent=t;
+  document.getElementById('lockHour').textContent=t;
+  const days=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+  const months=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+  document.getElementById('lockDate').textContent=days[now.getDay()]+', '+now.getDate()+'-'+months[now.getMonth()];
+}
+updateTime();setInterval(updateTime,1000);
+
+// ===== POWER =====
+function togglePower(){
+  isPowered=!isPowered;
+  document.getElementById('poweredOff').style.display=isPowered?'none':'flex';
+  if(isPowered){isLocked=true;showLock();}
+}
+
+// ===== LOCK =====
+function unlock(){
+  isLocked=false;
+  document.getElementById('lockScreen').style.display='none';
+  document.getElementById('homeScreen').style.display='flex';
+}
+function showLock(){
+  document.getElementById('lockScreen').style.display='flex';
+  document.getElementById('homeScreen').style.display='none';
+  closeAllApps();
+}
+
+// ===== APPS =====
+function openApp(name){
+  closeAllApps();
+  currentApp=name;
+  const el=document.getElementById('app-'+name);
+  if(el){el.style.display='flex';}
+  if(name==='camera') startCamera();
+  if(name==='gallery') renderGallery();
+  if(name==='phone') renderRecents();
+  if(name==='messages') renderThreads();
+}
+function closeApp(){
+  stopCamera();
+  closeAllApps();
+  currentApp=null;
+}
+function closeAllApps(){
+  ['camera','gallery','phone','messages','music'].forEach(a=>{
+    const el=document.getElementById('app-'+a);
+    if(el) el.style.display='none';
+  });
+}
+
+// ===== CAMERA =====
+async function startCamera(){
+  const vid=document.getElementById('camVideo');
+  const badge=document.getElementById('camVirtualBadge');
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:isFrontCam?'user':'environment'},audio:false
+    });
+    cameraStream=stream;
+    vid.srcObject=stream;
+    vid.style.display='block';
+    badge.style.display='none';
+  }catch(e){
+    vid.style.display='none';
+    badge.style.display='block';
+    cameraStream=null;
+  }
+}
+function stopCamera(){
+  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
+}
+function flipCamera(){
+  isFrontCam=!isFrontCam;
+  stopCamera();startCamera();
+}
+function toggleGrid(){/* visual only */}
+
+function capturePhoto(){
+  const flash=document.getElementById('flashOverlay');
+  flash.style.opacity='1';
+  setTimeout(()=>flash.style.opacity='0',150);
+  let dataUrl;
+  const vid=document.getElementById('camVideo');
+  const canvas=document.getElementById('camCanvas');
+  if(cameraStream&&vid.readyState>=2){
+    canvas.width=vid.videoWidth||400;
+    canvas.height=vid.videoHeight||400;
+    const ctx=canvas.getContext('2d');
+    if(isFrontCam){ctx.translate(canvas.width,0);ctx.scale(-1,1);}
+    ctx.drawImage(vid,0,0,canvas.width,canvas.height);
+    dataUrl=canvas.toDataURL('image/jpeg',0.9);
+  }else{
+    // Virtual photo
+    const c=document.createElement('canvas');c.width=400;c.height=400;
+    const ctx=c.getContext('2d');
+    const colors=[['#1e1b4b','#4f46e5','#ec4899'],['#064e3b','#065f46','#10b981'],['#7c2d12','#b45309','#d97706'],['#1e3a5f','#1d4ed8','#60a5fa']];
+    const p=colors[Math.floor(Math.random()*colors.length)];
+    const g=ctx.createLinearGradient(0,0,400,400);
+    g.addColorStop(0,p[0]);g.addColorStop(0.5,p[1]);g.addColorStop(1,p[2]);
+    ctx.fillStyle=g;ctx.fillRect(0,0,400,400);
+    // stars
+    for(let i=0;i<60;i++){ctx.beginPath();ctx.arc(Math.random()*400,Math.random()*400,Math.random()*2+0.5,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,'+(Math.random()*0.6+0.2)+')';ctx.fill();}
+    ctx.fillStyle='rgba(255,255,255,0.8)';ctx.font='bold 13px Inter';
+    ctx.fillText('iPhone 17 Pro Max',20,370);
+    ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='11px Inter';
+    ctx.fillText(new Date().toLocaleString('uz'),20,390);
+    dataUrl=c.toDataURL('image/jpeg',0.9);
+  }
+  gallery.unshift(dataUrl);
+  saveGallery();
+  updateLastThumb();
+}
+
+function updateLastThumb(){
+  const img=document.getElementById('lastThumb');
+  const empty=document.getElementById('lastThumbEmpty');
+  if(gallery.length>0){img.src=gallery[0];img.style.display='block';empty.style.display='none';}
+  else{img.style.display='none';empty.style.display='block';}
+}
+
+function saveGallery(){
+  try{localStorage.setItem('iphone17_gallery',JSON.stringify(gallery));}catch(e){}
+}
+function loadGallery(){
+  try{const s=localStorage.getItem('iphone17_gallery');if(s)gallery=JSON.parse(s);}catch(e){}
+}
+loadGallery();
+updateLastThumb();
+
+// ===== GALLERY =====
+function renderGallery(){
+  const el=document.getElementById('galleryContent');
+  document.getElementById('photoCount').textContent=gallery.length+' ta rasm';
+  if(gallery.length===0){
+    el.innerHTML='<div class="gallery-empty"><span style="font-size:48px;">📷</span><div>Hali rasm yo\'q.<br/>Kameraga o\'ting va rasmga tushing!</div></div>';
+    return;
+  }
+  const grid=document.createElement('div');grid.className='gallery-grid';
+  gallery.forEach((src,i)=>{
+    const wrap=document.createElement('div');wrap.className='gallery-thumb';
+    wrap.innerHTML=`<img src="${src}" alt="Rasm ${i+1}" onclick="openViewer(${i})"/><button class="del-btn" onclick="event.stopPropagation();deletePhoto(${i})">✕</button>`;
+    grid.appendChild(wrap);
+  });
+  el.innerHTML='';el.appendChild(grid);
+}
+function openViewer(idx){
+  currentViewerIdx=idx;
+  document.getElementById('viewerImg').src=gallery[idx];
+  document.getElementById('viewerIdx').textContent=(idx+1)+' / '+gallery.length;
+  document.getElementById('photoViewer').style.display='flex';
+  document.getElementById('photoViewer').style.flexDirection='column';
+}
+function closeViewer(){document.getElementById('photoViewer').style.display='none';}
+function deleteCurrentPhoto(){deletePhoto(currentViewerIdx);closeViewer();}
+function deletePhoto(idx){
+  gallery.splice(idx,1);saveGallery();
+  updateLastThumb();renderGallery();
+}
+
+// ===== PHONE =====
+function renderRecents(){
+  const el=document.getElementById('recentsList');
+  el.innerHTML=recentCalls.map(c=>`
+    <div class="recent-item" onclick="callFromRecent('${c.number}','${c.name}')">
+      <div class="recent-avatar">${c.name[0]}</div>
+      <div class="recent-info">
+        <div class="recent-name">${c.name}</div>
+        <div class="recent-num">${c.number}</div>
+      </div>
+      <div>
+        <div class="recent-type ${c.type==='in'?'in':'out'}">${c.type==='in'?'⬇ Kiruvchi':'⬆ Chiquvchi'}</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px;">${c.time}</div>
+      </div>
+    </div>
+  `).join('');
+}
+function switchDialTab(tab){
+  document.getElementById('tabRecent').className='dial-tab'+(tab==='recent'?' active':'');
+  document.getElementById('tabDial').className='dial-tab'+(tab==='dial'?' active':'');
+  document.getElementById('recentPanel').style.display=tab==='recent'?'block':'none';
+  document.getElementById('dialPanel').style.display=tab==='dial'?'flex':'none';
+}
+function pressKey(k){
+  phoneNum+=k;
+  const d=document.getElementById('phoneDisplay');
+  d.textContent=formatPhone(phoneNum);
+  if(phoneNum.length>10) d.style.fontSize='20px'; else d.style.fontSize='32px';
+}
+function formatPhone(n){
+  if(n.length===0) return '\u200b';
+  return n;
+}
+function deleteKey(){
+  phoneNum=phoneNum.slice(0,-1);
+  document.getElementById('phoneDisplay').textContent=formatPhone(phoneNum);
+}
+function startCall(){
+  if(phoneNum.length<3) return;
+  document.getElementById('dialerUI').style.display='none';
+  document.getElementById('callingScreen').style.display='flex';
+  document.getElementById('callingName').textContent=phoneNum;
+  document.getElementById('callingStatus').textContent='Ulanmoqda...';
+  isCalling=true;callSeconds=0;
+  setTimeout(()=>{
+    document.getElementById('callingStatus').textContent='00:00';
+    callTimer=setInterval(()=>{
+      callSeconds++;
+      const m=String(Math.floor(callSeconds/60)).padStart(2,'0');
+      const s=String(callSeconds%60).padStart(2,'0');
+      document.getElementById('callingStatus').textContent=m+':'+s;
+    },1000);
+    showIsland('📞 '+phoneNum,3000);
+  },1500);
+  recentCalls.unshift({name:phoneNum,number:phoneNum,type:'out',time:'Hozir'});
+}
+function callFromRecent(num,name){
+  switchDialTab('dial');
+  phoneNum=num.replace(/[^0-9+]/g,'');
+  document.getElementById('phoneDisplay').textContent=num;
+  setTimeout(()=>startCall(),100);
+  document.getElementById('callingName').textContent=name;
+}
+function endCall(){
+  clearInterval(callTimer);isCalling=false;callSeconds=0;
+  document.getElementById('callingScreen').style.display='none';
+  document.getElementById('dialerUI').style.display='flex';
+  phoneNum='';document.getElementById('phoneDisplay').textContent='\u200b';
+}
+
+// ===== MESSAGES =====
+function renderThreads(){
+  const el=document.getElementById('threadList');
+  el.innerHTML=Object.entries(threads).map(([k,t])=>{
+    const last=t.messages[t.messages.length-1];
+    return `<div class="thread-item" onclick="openThread('${k}')">
+      <div class="thread-avatar">${t.avatar}</div>
+      <div class="thread-info">
+        <div class="thread-name">${t.name}<span class="thread-time">${last.time}</span></div>
+        <div class="thread-preview">${last.user?'Siz: ':''}${last.text}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('threadList').style.display='block';
+  document.getElementById('chatView').style.display='none';
+  document.getElementById('msgTitle').textContent='Xabarlar';
+  document.getElementById('msgBackLabel').textContent='Orqaga';
+  activeThread=null;
+}
+function openThread(key){
+  activeThread=key;
+  document.getElementById('threadList').style.display='none';
+  const cv=document.getElementById('chatView');
+  cv.style.display='flex';cv.style.flexDirection='column';
+  document.getElementById('msgTitle').textContent=threads[key].name;
+  document.getElementById('msgBackLabel').textContent='SMS';
+  renderMessages();
+  setTimeout(()=>document.getElementById('chatInput').focus(),300);
+}
+function renderMessages(){
+  const el=document.getElementById('chatMessages');
+  el.innerHTML=threads[activeThread].messages.map(m=>`
+    <div class="msg-row ${m.user?'user':'other'}">
+      <div class="msg-bubble ${m.user?'user':'other'}">${m.text}</div>
+      <span class="msg-time">${m.time}</span>
+    </div>
+  `).join('');
+  el.scrollTop=el.scrollHeight;
+}
+function sendMessage(){
+  const inp=document.getElementById('chatInput');
+  const txt=inp.value.trim();
+  if(!txt||!activeThread) return;
+  const now=new Date();
+  const t=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  threads[activeThread].messages.push({text:txt,time:t,user:true});
+  inp.value='';
+  renderMessages();
+  // Auto reply
+  setTimeout(()=>{
+    const replies=["👍","Tushunarli!","Yaxshi!","Xo'p, bo'ladi","OK 😊","Ha albatta!","Ko'rishguncha ✨"];
+    threads[activeThread].messages.push({text:replies[Math.floor(Math.random()*replies.length)],time:t,user:false});
+    renderMessages();
+  },1200);
+}
+function msgKeydown(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
+function msgBack(){
+  if(activeThread) renderThreads();
+  else closeApp();
+}
+
+// ===== MUSIC =====
+function togglePlay(){
+  isPlaying=!isPlaying;
+  document.getElementById('playPauseBtn').textContent=isPlaying?'⏸':'▶';
+  if(isPlaying){
+    musicInterval=setInterval(()=>{
+      musicProgress=Math.min(100,musicProgress+0.5);
+      document.getElementById('musicProgress').style.width=musicProgress+'%';
+      if(musicProgress>=100){nextTrack();}
+    },300);
+    showIsland('🎵 '+tracks[trackIdx].title,0);
+  }else{
+    clearInterval(musicInterval);
+    hideIsland();
+  }
+}
+function nextTrack(){
+  trackIdx=(trackIdx+1)%tracks.length;
+  musicProgress=0;updateMusicUI();
+  if(isPlaying){clearInterval(musicInterval);togglePlay();togglePlay();}
+}
+function prevTrack(){
+  trackIdx=(trackIdx-1+tracks.length)%tracks.length;
+  musicProgress=0;updateMusicUI();
+}
+function updateMusicUI(){
+  document.getElementById('musicTitle').textContent=tracks[trackIdx].title;
+  document.getElementById('musicArtist').textContent=tracks[trackIdx].artist;
+  document.getElementById('musicCover').textContent=tracks[trackIdx].cover;
+  document.getElementById('musicProgress').style.width=musicProgress+'%';
+}
+
+// ===== DYNAMIC ISLAND =====
+function showIsland(text,duration){
+  const di=document.getElementById('dynamicIsland');
+  const inner=document.getElementById('islandInner');
+  di.className='dynamic-island expanded';
+  inner.textContent=text;
+  if(duration>0){setTimeout(hideIsland,duration);}
+}
+function hideIsland(){
+  const di=document.getElementById('dynamicIsland');
+  const inner=document.getElementById('islandInner');
+  di.className='dynamic-island';
+  inner.textContent='';
+}
+
+// ===== VOLUME =====
+function changeVol(delta){
+  volume=Math.max(0,Math.min(100,volume+delta));
+  document.getElementById('volBarFill').style.height=volume+'%';
+  const vui=document.getElementById('volumeUI');
+  vui.style.opacity='1';vui.style.pointerEvents='auto';
+  clearTimeout(volTimeout);
+  volTimeout=setTimeout(()=>{vui.style.opacity='0';vui.style.pointerEvents='none';},1500);
+  showIsland('🔊 Ovoz: '+volume+'%',1500);
+}
+function toggleSilent(){showIsland('🔇 Jim rejim',1500);}
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown',e=>{
+  if(!isPowered||isLocked) return;
+  const tag=document.activeElement.tagName;
+  if(tag==='INPUT'||tag==='TEXTAREA') return;
+  if(currentApp==='phone'){
+    if(/^[0-9*#]$/.test(e.key)){switchDialTab('dial');pressKey(e.key);}
+    else if(e.key==='Backspace'){e.preventDefault();deleteKey();}
+    else if(e.key==='Enter'){startCall();}
+  }
+  if(currentApp==='camera'){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();capturePhoto();}
+  }
+  if(e.key==='Escape'){if(currentApp)closeApp();}
+});
+</script>
+</body>
+</html>
